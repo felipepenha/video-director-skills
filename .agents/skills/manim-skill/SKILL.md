@@ -41,7 +41,11 @@ cd "$SESSION_DIR"
 
 ### Phase 1: Narration
 
-When voiceover is enabled, write only the spoken lines in `narration.txt`, using the exact format below. Each entry becomes one TTS clip. Kokoro speaks ≈2.5 words/second — size the lines to the target video length. For silent videos, start with Code.
+When voiceover is enabled, write only the spoken lines in `narration.txt`, using the exact format below. Each entry becomes one TTS clip. Kokoro speaks ≈2.5 words/second at default speed (`KOKORO_SPEED=1.0`). For brisk, engaging technical explainer pacing (~92 BPM cadence / ~3.1 words/second), set `KOKORO_SPEED=1.22`. Size the lines to the target video length. For silent videos, start with Code.
+
+Pronunciation and phrasing controls:
+- **IPA Phonetic Overrides**: Kokoro supports inline markdown-style phoneme links `[Word](/ipa/)` (for example, `[Takehi](/tɑːˈkeɪhi/)`). `tts-generate.py` sends the IPA phonemes directly to Kokoro while automatically stripping the bracketed link in `timestamps.json` so on-screen subtitles display clean text.
+- **Prosodic Pauses**: Insert commas after proper nouns or clause boundaries (for example, `Programming,`, `Takehi,`) to introduce natural ~0.2s breath pauses.
 
 ```
 subtitles:
@@ -53,10 +57,13 @@ subtitles:
 ### Phase 2: TTS
 
 ```
-python "<TOOLS_DIR>/tts-generate.py" --narration narration.txt
+KOKORO_SPEED=1.22 python "<TOOLS_DIR>/tts-generate.py" --narration narration.txt
 ```
 
 Local Kokoro voice `am_michael` (Michael, male American English) by default; `--voice <name>` (e.g. `af_heart`, `am_adam`, `bf_emma` — browse all voices at https://rewind.ai/voices/) for another. Unchanged lines are served from `.tts-cache/`.
+
+- **Voice Cadence & Speed (~92 BPM)**: `tts-generate.py` reads `os.environ.get("KOKORO_SPEED", "1")`. Setting `KOKORO_SPEED=1.22` accelerates voice cadence to approximately 92 BPM (~3.0 to 3.2 words/second), producing a brisk, engaging explainer rhythm without pitch or formant distortion.
+
 
 Produces `voiceover.mp3` and `timestamps.json`. The run prints how many clips it found — confirm it matches your narration line count (a mismatch means the block didn't parse; fix the format in `narration.txt`). **Read `timestamps.json` before writing code** — each `duration_s` is the exact time budget for that subtitle's segment.
 
