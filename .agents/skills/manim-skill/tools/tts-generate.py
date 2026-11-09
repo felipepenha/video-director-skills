@@ -41,6 +41,11 @@ def cache_path(text: str, voice_id: str, cache_dir: Path = CACHE_DIR) -> Path:
     return cache_dir / f"{key}.mp3"
 
 
+def clean_subtitle_text(text: str) -> str:
+    """Strip inline Kokoro phonetic overrides [word](/ipa/) so captions show clean text."""
+    return re.sub(r"\[([^\]]+)\]\(/[^)]+/\)", r"\1", text)
+
+
 def parse_subtitles(narration_path: str) -> list[str]:
     """
     Parse the SubtitleSpec from narration.txt: lines prefixed with `- ` under a
@@ -211,7 +216,7 @@ def main() -> None:
     start = 0.0
     entries = []
     for i, (text, dur) in enumerate(zip(subtitles, durations)):
-        entries.append({"index": i, "text": text,
+        entries.append({"index": i, "text": clean_subtitle_text(text),
                         "start_s": round(start, 3), "end_s": round(start + dur, 3),
                         "duration_s": round(dur, 3)})
         start += dur
