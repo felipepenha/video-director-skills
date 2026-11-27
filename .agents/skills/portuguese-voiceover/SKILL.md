@@ -5,7 +5,7 @@ description: Best practices for generating Portuguese (PT-BR) TTS voiceovers wit
 
 # Portuguese Voiceover (Kokoro TTS)
 
-Use this skill when generating Portuguese (`pt-br`) narration for Manim videos with `manim-skill` and Kokoro TTS.
+Use this skill when generating Portuguese (`pt-br`) narration for videos with `video-script` (`.agents/skills/video-script/SKILL.md`), `manim-skill` (`.agents/skills/manim-skill/SKILL.md`), and Kokoro TTS.
 
 ## Voice & Speed
 

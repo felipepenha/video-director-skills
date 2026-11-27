@@ -41,7 +41,9 @@ cd "$SESSION_DIR"
 
 ### Phase 1: Narration
 
-When voiceover is enabled, write only the spoken lines in `narration.txt`, using the exact format below. Each entry becomes one TTS clip. Kokoro speaks ≈2.5 words/second at default speed (`KOKORO_SPEED=1.0`). For brisk, engaging technical explainer pacing (~92 BPM cadence / ~3.1 words/second), set `KOKORO_SPEED=1.22`. Size the lines to the target video length. For silent videos, start with Code.
+When voiceover is enabled, **invoke the `video-script` skill** (`.agents/skills/video-script/SKILL.md`) to write or revise `narration.txt` and **obtain explicit user approval** before proceeding to Phase 2 (TTS). If the narration is in Portuguese, `video-script` will invoke `portuguese-voiceover` (`.agents/skills/portuguese-voiceover/SKILL.md`).
+
+Write only the spoken lines in `narration.txt`, using the exact format below. Each entry becomes one TTS clip. Kokoro speaks ≈2.5 words/second at default speed (`KOKORO_SPEED=1.0`). For brisk, engaging technical explainer pacing (~92 BPM cadence / ~3.1 words/second), set `KOKORO_SPEED=1.22`. Size the lines to the target video length. For silent videos, start with Code.
 
 Pronunciation and phrasing controls:
 - **IPA Phonetic Overrides**: Kokoro supports inline markdown-style phoneme links `[Word](/ipa/)` (for example, `[Takehi](/tɑːˈkeɪhi/)`). `tts-generate.py` sends the IPA phonemes directly to Kokoro while automatically stripping the bracketed link in `timestamps.json` so on-screen subtitles display clean text.
