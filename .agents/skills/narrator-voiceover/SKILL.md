@@ -1,5 +1,5 @@
 ---
-name: voiceover
+name: narrator-voiceover
 description: Generate TTS voiceovers with Kokoro for videos, including voice selection, speed/cadence tuning, pronunciation overrides, subtitle syncing, and Portuguese (PT-BR) phonetic rules.
 ---
 
@@ -38,7 +38,7 @@ KOKORO_SPEED=1.22 uv run --project "$SKILL_DIR" python "$TOOLS_DIR/tts-generate.
 
 ## Portuguese (`pt-br`) Voiceover
 
-Use these rules when generating Portuguese (`pt-br`) narration (invoked by `video-script` or `manim-skill`):
+Use these rules when generating Portuguese (`pt-br`) narration (invoked by `narrator-script` or `manim-skill`):
 
 ### Voice & Speed
 Run `tts-generate.py` with a Portuguese voice (e.g., `pm_alex` or `pf_dora`) and `KOKORO_SPEED=1.22`:

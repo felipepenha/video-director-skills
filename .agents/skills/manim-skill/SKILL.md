@@ -41,11 +41,11 @@ cd "$SESSION_DIR"
 
 ### Phase 1: Narration
 
-When voiceover is enabled, **invoke the `video-script` skill** (`.agents/skills/video-script/SKILL.md`) to write or revise `narration.txt` and **obtain explicit user approval** before proceeding to Phase 2 (TTS). For silent videos, start with Phase 3 (Code).
+When voiceover is enabled, **invoke the `narrator-script` skill** (`.agents/skills/narrator-script/SKILL.md`) to write or revise `narration.txt` and **obtain explicit user approval** before proceeding to Phase 2 (TTS). For silent videos, start with Phase 3 (Code).
 
 ### Phase 2: TTS
 
-**Invoke the `voiceover` skill** (`.agents/skills/voiceover/SKILL.md`) to generate `voiceover.mp3` and `timestamps.json` from `narration.txt` using Kokoro TTS (including voice selection, `KOKORO_SPEED=1.22`, pronunciation rules, and Portuguese `pt-br` handling when applicable).
+**Invoke the `narrator-voiceover` skill** (`.agents/skills/narrator-voiceover/SKILL.md`) to generate `voiceover.mp3` and `timestamps.json` from `narration.txt` using Kokoro TTS (including voice selection, `KOKORO_SPEED=1.22`, pronunciation rules, and Portuguese `pt-br` handling when applicable).
 
 **Read `timestamps.json` before writing code** — each `duration_s` is the exact time budget for that subtitle's segment.
 
