@@ -6,13 +6,17 @@ Collection of Skills for Video Direction Agents.
 
 | Skill | Description | Prompt Example | Location | Reference |
 | :--- | :--- | :--- | :--- | :--- |
-| **`manim-skill`** | Create mathematical animations and 3Blue1Brown-style videos with Manim Community Edition, TTS voiceover, and synced subtitles. | `"Create an animation explaining the Pythagorean theorem."` | [.agents/skills/manim-skill](.agents/skills/manim-skill/SKILL.md) | [Yusuke710/manim-skill](https://github.com/Yusuke710/manim-skill) |
+| **`manim-skill`** | Create mathematical animations and 3Blue1Brown-style videos with Manim Community Edition, TTS voiceover, and synced subtitles. Invokes `narrator-script` (Phase 1) and `narrator-voiceover` (Phase 2). | `"Create an animation explaining the Pythagorean theorem."` | [.agents/skills/manim-skill](.agents/skills/manim-skill/SKILL.md) | [Yusuke710/manim-skill](https://github.com/Yusuke710/manim-skill) |
+| **`narrator-script`** | Write and iteratively revise video narration scripts with mandatory user approval at every round. Invokes `narrator-voiceover` for Portuguese (`pt-br`) rules. | `"Write a 15-second PT-BR narration script explaining softmax."` | [.agents/skills/narrator-script](.agents/skills/narrator-script/SKILL.md) | — |
+| **`narrator-voiceover`** | Generate Kokoro TTS voiceovers (`voiceover.mp3` + `timestamps.json`), tune voice/speed, apply pronunciation/PT-BR phonetic rules, and sync subtitles. | `"Generate voiceover.mp3 from narration.txt in Portuguese."` | [.agents/skills/narrator-voiceover](.agents/skills/narrator-voiceover/SKILL.md) | — |
 
 ## Requirements
 
 | Skill | Requirements |
 | :--- | :--- |
 | **`manim-skill`** | Python 3.10+, `manim>=0.18`, `ffmpeg`, `cairo`, `pkg-config`, LaTeX (`mactex-no-gui`), `kokoro>=0.9.4` & `soundfile` (for local TTS voiceover) |
+| **`narrator-script`** | None (invokes `narrator-voiceover` when writing in Portuguese) |
+| **`narrator-voiceover`** | Uses the `manim-skill` Python environment (`kokoro>=0.9.4`, `soundfile`, `ffmpeg`/`ffprobe`) |
 
 ## Installation
 

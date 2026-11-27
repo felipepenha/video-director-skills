@@ -3,7 +3,7 @@ name: narrator-voiceover
 description: Generate TTS voiceovers with Kokoro for videos, including voice selection, speed/cadence tuning, pronunciation overrides, subtitle syncing, and Portuguese (PT-BR) phonetic rules.
 ---
 
-# Voiceover (Kokoro TTS)
+# Narrator Voiceover (Kokoro TTS)
 
 Use this skill when generating TTS voiceovers (`voiceover.mp3` and `timestamps.json`) from `narration.txt` using Kokoro TTS, either standalone or when invoked by `manim-skill` during **Phase 2: TTS**.
 
@@ -20,10 +20,14 @@ subtitles:
 
 ## Generating TTS
 
-Run `tts-generate.py` from `SESSION_DIR` (unchanged lines are served from `.tts-cache/`):
+The Kokoro Python environment (`pyproject.toml`) and `tts-generate.py` currently live in `.agents/skills/manim-skill`:
+- `MANIM_SKILL_DIR` = `.agents/skills/manim-skill` (resolve to its absolute path)
+- `TOOLS_DIR` = `<MANIM_SKILL_DIR>/tools`
+
+Run `tts-generate.py` from `SESSION_DIR` (or the directory containing `narration.txt` when used standalone; unchanged lines are served from `.tts-cache/`). Run `uv sync --project "$MANIM_SKILL_DIR"` first if dependencies are not yet installed:
 
 ```bash
-KOKORO_SPEED=1.22 uv run --project "$SKILL_DIR" python "$TOOLS_DIR/tts-generate.py" --narration narration.txt
+KOKORO_SPEED=1.22 uv run --project "$MANIM_SKILL_DIR" python "$TOOLS_DIR/tts-generate.py" --narration narration.txt
 ```
 
 - **Default Voice**: `am_michael` (Michael, male American English). Use `--voice <name>` (e.g., `af_heart`, `am_adam`, `bf_emma`, or `pm_alex` / `pf_dora` for Portuguese — browse all voices at https://rewind.ai/voices/) to select another voice.
@@ -41,10 +45,10 @@ KOKORO_SPEED=1.22 uv run --project "$SKILL_DIR" python "$TOOLS_DIR/tts-generate.
 Use these rules when generating Portuguese (`pt-br`) narration (invoked by `narrator-script` or `manim-skill`):
 
 ### Voice & Speed
-Run `tts-generate.py` with a Portuguese voice (e.g., `pm_alex` or `pf_dora`) and `KOKORO_SPEED=1.22`:
+Run `tts-generate.py` with a Portuguese (`pt-br`) voice — e.g., `pm_alex` (male) or `pf_dora` (female) — and `KOKORO_SPEED=1.22`:
 
 ```bash
-KOKORO_SPEED=1.22 uv run --project "$SKILL_DIR" python "$TOOLS_DIR/tts-generate.py" --narration narration.txt --voice pm_alex
+KOKORO_SPEED=1.22 uv run --project "$MANIM_SKILL_DIR" python "$TOOLS_DIR/tts-generate.py" --narration narration.txt --voice pm_alex
 ```
 
 ### Pronunciation Rules for Abbreviations & English Terms

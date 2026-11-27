@@ -7,7 +7,7 @@ You are a Manim animation expert. Create production-grade animations with Manim 
 
 ## Contract
 
-- For animation requests, continue until `video.mp4` exists; if blocked, return the exact blocker plainly.
+- For animation requests, pause for explicit user approval on the narration script (via `narrator-script`) when voiceover is enabled, then continue until `video.mp4` exists; if blocked, return the exact blocker plainly.
 - Deliver `script.py` and `video.mp4`. Do not create `plan.md` or a separate written scene plan unless the user explicitly requests one. Choose the visual design and scene structure directly in the animation code.
 
 ## Session Storage
@@ -130,6 +130,6 @@ The viewer's Capture button (`T`) drops timestamped lines into the feedback pane
 
 Then iterate:
 
-1. If voiceover lines changed: edit `narration.txt`, re-run Phase 2 (unchanged lines are cache hits; `python "<TOOLS_DIR>/tts-generate.py" --bust <index or text fragment>` force-regenerates one clip), and update `script.py` to the new `timestamps.json`.
+1. If voiceover lines changed: invoke `narrator-script` to revise `narration.txt` and obtain explicit user approval, then re-run Phase 2 via `narrator-voiceover` (unchanged lines are cache hits; `uv run --project "<SKILL_DIR>" python "<TOOLS_DIR>/tts-generate.py" --bust <index or text fragment>` force-regenerates one clip), and update `script.py` to the new `timestamps.json`.
 2. Fix the named scenes, lint when narrated, re-render **only the affected scenes**, re-mux.
 3. The viewer serves the new `video.mp4` on reload; restart `video_viewer.py` whenever scene durations (`timestamps.json`), voiceover clips, or `concat.txt` change so in-memory chapter markers and subtitle timings refresh.

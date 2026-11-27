@@ -3,7 +3,7 @@ name: narrator-script
 description: Write and iteratively revise video narration scripts with mandatory user approval at every round. Invokes narrator-voiceover when writing in Portuguese or configuring TTS, and is invoked by manim-skill during Phase 1 (Narration).
 ---
 
-# Video Script Writer
+# Narrator Script
 
 Use this skill whenever writing or revising a video narration script — either standalone or when invoked by `manim-skill` during **Phase 1: Narration**.
 
